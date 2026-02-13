@@ -1,0 +1,675 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Institutional Event Management Dashboard</title>
+  <style>
+    @import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap');
+
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+  
+    body {
+      font-family: 'Inter', -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+      min-height: 100vh;
+      padding: 20px;
+      color: #1a202c;
+    }
+  
+    .container {
+      max-width: 1200px;
+      margin: 0 auto;
+    }
+
+    header {
+      text-align: center;
+      margin-bottom: 40px;
+      animation: fadeInDown 0.6s ease;
+    }
+
+    h1 {
+      color: white;
+      font-size: 36px;
+      font-weight: 700;
+      margin-bottom: 8px;
+      text-shadow: 0 2px 10px rgba(0,0,0,0.2);
+    }
+
+    .subtitle {
+      color: rgba(255,255,255,0.9);
+      font-size: 16px;
+      font-weight: 400;
+    }
+
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(350px, 1fr));
+      gap: 25px;
+      margin-bottom: 25px;
+    }
+  
+    .card {
+      background: white;
+      padding: 28px;
+      border-radius: 16px;
+      box-shadow: 0 10px 30px rgba(0, 0, 0, 0.15);
+      transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+      animation: fadeInUp 0.6s ease;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .card::before {
+      content: '';
+      position: absolute;
+      top: 0;
+      left: 0;
+      right: 0;
+      height: 4px;
+      background: linear-gradient(90deg, #667eea, #764ba2);
+    }
+  
+    .card:hover {
+      transform: translateY(-5px);
+      box-shadow: 0 15px 40px rgba(0, 0, 0, 0.2);
+    }
+
+    .card-wide {
+      grid-column: 1 / -1;
+    }
+  
+    h3 {
+      margin-bottom: 20px;
+      color: #2d3748;
+      font-size: 20px;
+      font-weight: 600;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .icon {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 36px;
+      height: 36px;
+      border-radius: 10px;
+      background: linear-gradient(135deg, #667eea, #764ba2);
+      color: white;
+      font-size: 18px;
+    }
+  
+    button {
+      padding: 12px 24px;
+      margin: 6px 6px 6px 0;
+      border: none;
+      border-radius: 10px;
+      background: linear-gradient(135deg, #667eea, #764ba2);
+      color: white;
+      font-weight: 600;
+      font-size: 14px;
+      cursor: pointer;
+      transition: all 0.3s ease;
+      box-shadow: 0 4px 12px rgba(102, 126, 234, 0.3);
+      position: relative;
+      overflow: hidden;
+    }
+
+    button::before {
+      content: '';
+      position: absolute;
+      top: 50%;
+      left: 50%;
+      width: 0;
+      height: 0;
+      border-radius: 50%;
+      background: rgba(255,255,255,0.3);
+      transform: translate(-50%, -50%);
+      transition: width 0.6s, height 0.6s;
+    }
+
+    button:hover::before {
+      width: 300px;
+      height: 300px;
+    }
+  
+    button:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 6px 20px rgba(102, 126, 234, 0.4);
+    }
+
+    button:active {
+      transform: translateY(0);
+    }
+
+    button.secondary {
+      background: linear-gradient(135deg, #f093fb, #f5576c);
+      box-shadow: 0 4px 12px rgba(245, 87, 108, 0.3);
+    }
+
+    button.success {
+      background: linear-gradient(135deg, #4facfe, #00f2fe);
+      box-shadow: 0 4px 12px rgba(79, 172, 254, 0.3);
+    }
+
+    button.warning {
+      background: linear-gradient(135deg, #fa709a, #fee140);
+      box-shadow: 0 4px 12px rgba(250, 112, 154, 0.3);
+    }
+  
+    input {
+      padding: 12px 16px;
+      border-radius: 10px;
+      border: 2px solid #e2e8f0;
+      width: 100%;
+      max-width: 400px;
+      font-size: 14px;
+      transition: all 0.3s ease;
+      background: #f7fafc;
+      font-family: 'Inter', sans-serif;
+    }
+
+    input:focus {
+      outline: none;
+      border-color: #667eea;
+      background: white;
+      box-shadow: 0 0 0 3px rgba(102, 126, 234, 0.1);
+    }
+  
+    pre {
+      background: #f7fafc;
+      padding: 16px;
+      margin-top: 15px;
+      border-radius: 10px;
+      max-height: 300px;
+      overflow-y: auto;
+      font-size: 13px;
+      border: 1px solid #e2e8f0;
+      font-family: 'Courier New', monospace;
+      line-height: 1.6;
+    }
+
+    pre::-webkit-scrollbar {
+      width: 8px;
+    }
+
+    pre::-webkit-scrollbar-track {
+      background: #e2e8f0;
+      border-radius: 10px;
+    }
+
+    pre::-webkit-scrollbar-thumb {
+      background: #cbd5e0;
+      border-radius: 10px;
+    }
+
+    pre::-webkit-scrollbar-thumb:hover {
+      background: #a0aec0;
+    }
+
+    .input-group {
+      margin-bottom: 20px;
+    }
+
+    .input-label {
+      display: block;
+      margin-bottom: 8px;
+      color: #4a5568;
+      font-weight: 500;
+      font-size: 14px;
+    }
+
+    .button-group {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-top: 15px;
+    }
+
+    .status-badge {
+      display: inline-block;
+      padding: 6px 14px;
+      border-radius: 20px;
+      font-size: 12px;
+      font-weight: 600;
+      margin-top: 10px;
+    }
+
+    .status-badge.pending {
+      background: #fef3c7;
+      color: #92400e;
+    }
+
+    .status-badge.approved {
+      background: #d1fae5;
+      color: #065f46;
+    }
+
+    .loader {
+      display: inline-block;
+      width: 14px;
+      height: 14px;
+      border: 2px solid rgba(255,255,255,0.3);
+      border-radius: 50%;
+      border-top-color: white;
+      animation: spin 0.8s linear infinite;
+      margin-left: 8px;
+      vertical-align: middle;
+    }
+
+    @keyframes spin {
+      to { transform: rotate(360deg); }
+    }
+
+    @keyframes fadeInDown {
+      from {
+        opacity: 0;
+        transform: translateY(-20px);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+
+    @keyframes fadeInUp {
+      from {
+        opacity: 0;
+        transform: translateY(20px);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+
+    .workflow-steps {
+      display: flex;
+      justify-content: space-between;
+      margin: 25px 0;
+      position: relative;
+    }
+
+    .workflow-steps::before {
+      content: '';
+      position: absolute;
+      top: 20px;
+      left: 40px;
+      right: 40px;
+      height: 2px;
+      background: #e2e8f0;
+      z-index: 0;
+    }
+
+    .workflow-step {
+      text-align: center;
+      flex: 1;
+      position: relative;
+      z-index: 1;
+    }
+
+    .workflow-step-circle {
+      width: 40px;
+      height: 40px;
+      border-radius: 50%;
+      background: white;
+      border: 3px solid #e2e8f0;
+      margin: 0 auto 10px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-weight: 700;
+      color: #a0aec0;
+      font-size: 14px;
+      transition: all 0.3s ease;
+    }
+
+    .workflow-step.active .workflow-step-circle {
+      background: linear-gradient(135deg, #667eea, #764ba2);
+      border-color: #667eea;
+      color: white;
+      box-shadow: 0 4px 12px rgba(102, 126, 234, 0.4);
+    }
+
+    .workflow-step-label {
+      font-size: 12px;
+      color: #718096;
+      font-weight: 500;
+    }
+
+    .workflow-step.active .workflow-step-label {
+      color: #2d3748;
+      font-weight: 600;
+    }
+  
+    @media (max-width: 768px) {
+      body {
+        padding: 15px;
+      }
+
+      h1 {
+        font-size: 28px;
+      }
+
+      .grid {
+        grid-template-columns: 1fr;
+      }
+  
+      input {
+        width: 100%;
+        max-width: 100%;
+      }
+
+      .workflow-steps {
+        flex-direction: column;
+        gap: 15px;
+      }
+
+      .workflow-steps::before {
+        display: none;
+      }
+
+      .button-group {
+        flex-direction: column;
+      }
+
+      button {
+        width: 100%;
+      }
+    }
+
+    .empty-state {
+      text-align: center;
+      padding: 40px 20px;
+      color: #a0aec0;
+    }
+
+    .empty-state-icon {
+      font-size: 48px;
+      margin-bottom: 10px;
+    }
+  </style>  
+</head>
+<body>
+
+<div class="container">
+  <header>
+    <h1>🎯 Event Management Dashboard</h1>
+    <p class="subtitle">Institutional Resource & Approval System</p>
+  </header>
+
+  <div class="grid">
+    <div class="card">
+      <h3><span class="icon">📊</span> Dashboard Summary</h3>
+      <button onclick="getSummary()">
+        <span id="summaryBtnText">Load Summary</span>
+      </button>
+      <pre id="summary"><div class="empty-state"><div class="empty-state-icon">📋</div><p>Click "Load Summary" to view dashboard data</p></div></pre>
+    </div>
+
+    <div class="card">
+      <h3><span class="icon">✨</span> Create New Event</h3>
+      <button class="success" onclick="createEvent()">
+        <span id="createBtnText">Create Sample Event</span>
+      </button>
+      <pre id="createEventOutput"><div class="empty-state"><div class="empty-state-icon">🎪</div><p>Create an event to get started</p></div></pre>
+    </div>
+  </div>
+
+  <div class="card card-wide">
+    <h3><span class="icon">🔄</span> Event Approval Workflow</h3>
+    
+    <div class="workflow-steps">
+      <div class="workflow-step" id="step-created">
+        <div class="workflow-step-circle">1</div>
+        <div class="workflow-step-label">Created</div>
+      </div>
+      <div class="workflow-step" id="step-hod">
+        <div class="workflow-step-circle">2</div>
+        <div class="workflow-step-label">HOD</div>
+      </div>
+      <div class="workflow-step" id="step-dean">
+        <div class="workflow-step-circle">3</div>
+        <div class="workflow-step-label">Dean</div>
+      </div>
+      <div class="workflow-step" id="step-final">
+        <div class="workflow-step-circle">4</div>
+        <div class="workflow-step-label">Final</div>
+      </div>
+      <div class="workflow-step" id="step-active">
+        <div class="workflow-step-circle">5</div>
+        <div class="workflow-step-label">Active</div>
+      </div>
+      <div class="workflow-step" id="step-completed">
+        <div class="workflow-step-circle">✓</div>
+        <div class="workflow-step-label">Completed</div>
+      </div>
+    </div>
+
+    <div class="input-group">
+      <label class="input-label" for="eventIdInput">Event ID</label>
+      <input type="text" id="eventIdInput" placeholder="Enter event ID or create a new event" />
+    </div>
+
+    <div class="button-group">
+      <button onclick="hodApprove()">
+        <span id="hodBtnText">HOD Approve</span>
+      </button>
+      <button onclick="deanApprove()">
+        <span id="deanBtnText">Dean Approve</span>
+      </button>
+      <button class="secondary" onclick="finalApprove()">
+        <span id="finalBtnText">Final Approve</span>
+      </button>
+      <button class="success" onclick="startEvent()">
+        <span id="startBtnText">Start Event</span>
+      </button>
+      <button class="warning" onclick="completeEvent()">
+        <span id="completeBtnText">Complete Event</span>
+      </button>
+    </div>
+
+    <pre id="approvalOutput"><div class="empty-state"><div class="empty-state-icon">⏳</div><p>Select an event and perform actions</p></div></pre>
+  </div>
+</div>
+
+<script>
+
+const BASE_URL = "http://localhost:5000/api/events";
+
+function showLoader(elementId) {
+  const btn = document.getElementById(elementId);
+  const originalText = btn.textContent;
+  btn.innerHTML = originalText + '<span class="loader"></span>';
+}
+
+function hideLoader(elementId, originalText) {
+  const btn = document.getElementById(elementId);
+  btn.textContent = originalText;
+}
+
+async function getSummary() {
+  const btnId = 'summaryBtnText';
+  showLoader(btnId);
+  
+  try {
+    const res = await fetch(BASE_URL + "/dashboard-summary", {
+      headers: { "role": "INSTITUTIONAL_HEAD" }
+    });
+    const data = await res.json();
+    document.getElementById("summary").textContent = JSON.stringify(data, null, 2);
+  } catch (error) {
+    document.getElementById("summary").textContent = "Error: " + error.message;
+  }
+  
+  hideLoader(btnId, 'Load Summary');
+}
+
+async function createEvent() {
+  const btnId = 'createBtnText';
+  showLoader(btnId);
+  
+  try {
+    const res = await fetch(BASE_URL + "/create-event", {
+      method: "POST",
+      headers: { "role": "EVENT_COORDINATOR" }
+    });
+    const data = await res.json();
+    document.getElementById("createEventOutput").textContent = JSON.stringify(data, null, 2);
+
+    if (data.event && data.event._id) {
+      document.getElementById("eventIdInput").value = data.event._id;
+      updateWorkflowStep('step-created');
+    }
+  } catch (error) {
+    document.getElementById("createEventOutput").textContent = "Error: " + error.message;
+  }
+  
+  hideLoader(btnId, 'Create Sample Event');
+}
+
+async function hodApprove() {
+  const btnId = 'hodBtnText';
+  showLoader(btnId);
+  
+  const id = document.getElementById("eventIdInput").value;
+  
+  try {
+    const res = await fetch(BASE_URL + "/hod-approve/" + id, {
+      method: "PUT",
+      headers: { "role": "HOD" }
+    });
+    const data = await res.json();
+    document.getElementById("approvalOutput").textContent = JSON.stringify(data, null, 2);
+    
+    if (data.success) {
+      updateWorkflowStep('step-hod');
+    }
+  } catch (error) {
+    document.getElementById("approvalOutput").textContent = "Error: " + error.message;
+  }
+  
+  hideLoader(btnId, 'HOD Approve');
+}
+
+async function deanApprove() {
+  const btnId = 'deanBtnText';
+  showLoader(btnId);
+  
+  const id = document.getElementById("eventIdInput").value;
+  
+  try {
+    const res = await fetch(BASE_URL + "/dean-approve/" + id, {
+      method: "PUT",
+      headers: { "role": "DEAN" }
+    });
+    const data = await res.json();
+    document.getElementById("approvalOutput").textContent = JSON.stringify(data, null, 2);
+    
+    if (data.success) {
+      updateWorkflowStep('step-dean');
+    }
+  } catch (error) {
+    document.getElementById("approvalOutput").textContent = "Error: " + error.message;
+  }
+  
+  hideLoader(btnId, 'Dean Approve');
+}
+
+async function finalApprove() {
+  const btnId = 'finalBtnText';
+  showLoader(btnId);
+  
+  const id = document.getElementById("eventIdInput").value;
+  
+  try {
+    const res = await fetch(BASE_URL + "/final-approve/" + id, {
+      method: "PUT",
+      headers: { "role": "INSTITUTIONAL_HEAD" }
+    });
+    const data = await res.json();
+    document.getElementById("approvalOutput").textContent = JSON.stringify(data, null, 2);
+    
+    if (data.success) {
+      updateWorkflowStep('step-final');
+    }
+  } catch (error) {
+    document.getElementById("approvalOutput").textContent = "Error: " + error.message;
+  }
+  
+  hideLoader(btnId, 'Final Approve');
+}
+
+async function startEvent() {
+  const btnId = 'startBtnText';
+  showLoader(btnId);
+  
+  const id = document.getElementById("eventIdInput").value;
+  
+  try {
+    const res = await fetch(BASE_URL + "/start/" + id, {
+      method: "PUT",
+      headers: { "role": "EVENT_COORDINATOR" }
+    });
+    const data = await res.json();
+    document.getElementById("approvalOutput").textContent = JSON.stringify(data, null, 2);
+    
+    if (data.success) {
+      updateWorkflowStep('step-active');
+    }
+  } catch (error) {
+    document.getElementById("approvalOutput").textContent = "Error: " + error.message;
+  }
+  
+  hideLoader(btnId, 'Start Event');
+}
+
+async function completeEvent() {
+  const btnId = 'completeBtnText';
+  showLoader(btnId);
+  
+  const id = document.getElementById("eventIdInput").value;
+  
+  try {
+    const res = await fetch(BASE_URL + "/complete/" + id, {
+      method: "PUT",
+      headers: { "role": "EVENT_COORDINATOR" }
+    });
+    const data = await res.json();
+    document.getElementById("approvalOutput").textContent = JSON.stringify(data, null, 2);
+    
+    if (data.success) {
+      updateWorkflowStep('step-completed');
+    }
+  } catch (error) {
+    document.getElementById("approvalOutput").textContent = "Error: " + error.message;
+  }
+  
+  hideLoader(btnId, 'Complete Event');
+}
+
+function updateWorkflowStep(stepId) {
+  // Remove active class from all steps
+  document.querySelectorAll('.workflow-step').forEach(step => {
+    step.classList.remove('active');
+  });
+  
+  // Add active class to current step and all previous steps
+  const steps = ['step-created', 'step-hod', 'step-dean', 'step-final', 'step-active', 'step-completed'];
+  const currentIndex = steps.indexOf(stepId);
+  
+  for (let i = 0; i <= currentIndex; i++) {
+    document.getElementById(steps[i]).classList.add('active');
+  }
+}
+
+</script>
+
+</body>
+</html>

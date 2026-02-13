@@ -1,0 +1,26 @@
+const mongoose = require("mongoose");
+
+const userSchema = new mongoose.Schema({
+  name: {
+    type: String,
+    required: true
+  },
+  email: {
+    type: String,
+    required: true,
+    unique: true
+  },
+  role: {
+    type: String,
+    enum: [
+      "EVENT_COORDINATOR",
+      "HOD",
+      "DEAN",
+      "INSTITUTIONAL_HEAD",
+      "ADMIN_ITC"
+    ],
+    required: true
+  }
+});
+
+module.exports = mongoose.model("User", userSchema);
